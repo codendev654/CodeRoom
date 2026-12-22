@@ -1,46 +1,22 @@
 
 import { createBrowserRouter } from "react-router-dom";
 
-import MainLayout from "../layouts/MainLayout";
-import AuthLayout from "../layouts/AuthLayout";
-import RoomLayout from "../layouts/RoomLayout";
-
-import HomePage from "../pages/home/HomePage";
-import LoginPage from "../pages/auth/LoginPage";
-import RegisterPage from "../pages/auth/RegisterPage";
-import DashboardPage from "../pages/dashboard/DashboardPage";
-import RoomPage from "../pages/room/RoomPage";
-import NotFoundPage from "../pages/not-found/NotFoundPage";
+import HomePage from "../features/home/pages/HomePage";
+import RoomPage from "../features/rooms/pages/RoomPage";
 
 const router = createBrowserRouter([
   {
-    element: <MainLayout />,
-    children: [
-      { path: "/", element: <HomePage /> },
-      { path: "/dashboard", element: <DashboardPage /> },
-    ],
+    path: "/",
+    element: <HomePage />
   },
-
-  {
-    element: <AuthLayout />,
-    children: [
-      { path: "/login", element: <LoginPage /> },
-      { path: "/register", element: <RegisterPage /> },
-    ],
-  },
-
   {
     path: "/room/:roomId",
-    element: <RoomLayout />,
-    children: [
-      { index: true, element: <RoomPage /> },
-    ],
+    element: <RoomPage />
   },
-
   {
     path: "*",
-    element: <NotFoundPage />,
-  },
+    element: <h1>404 - Page Not Found</h1>
+  }
 ]);
 
 export default router;

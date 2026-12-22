@@ -1,0 +1,42 @@
+{
+  "hash": "e3a54f02",
+  "configHash": "9123942c",
+  "lockfileHash": "821d08b8",
+  "browserHash": "8c2ef43a",
+  "optimized": {
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "3ca2809c",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "9c188f6b",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "8a6cd842",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "b749db91",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "react-KD50BIoF": {
+      "file": "react-KD50BIoF.js",
+      "isDynamicEntry": false
+    },
+    "react-dom-C6ZTrTOY": {
+      "file": "react-dom-C6ZTrTOY.js",
+      "isDynamicEntry": false
+    }
+  }
+}

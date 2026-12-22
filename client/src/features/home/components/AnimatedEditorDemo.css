@@ -1,0 +1,144 @@
+.animated-demo {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #303746;
+  border-radius: 12px;
+  background: #1e1e1e;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+  color: #d4d4d4;
+}
+
+.demo-titlebar {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #252526;
+  border-bottom: 1px solid #333;
+}
+
+.demo-window-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.window-dot.red { background: #ff5f57; }
+.window-dot.yellow { background: #febc2e; }
+.window-dot.green { background: #28c840; }
+
+.demo-title {
+  font-size: 12px;
+  color: #c5c5c5;
+}
+
+.demo-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.demo-live span {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.demo-toolbar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+.demo-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #d4d4d4;
+}
+
+.demo-language {
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #303b5c;
+  color: #a5b4fc;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.demo-editor {
+  width: 100%;
+  background: #1e1e1e;
+}
+
+.demo-output {
+  min-height: 90px;
+  padding: 12px 16px;
+  background: #181818;
+  border-top: 1px solid #333;
+}
+
+.demo-output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #9ca3af;
+}
+
+.demo-status.typing { color: #a5b4fc; }
+.demo-status.running { color: #fbbf24; }
+.demo-status.done { color: #4ade80; }
+
+.demo-output pre {
+  margin: 0;
+  min-height: 35px;
+  white-space: pre-wrap;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #86efac;
+}
+
+.demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: #252526;
+  border-top: 1px solid #333;
+  color: #9ca3af;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .demo-editor .monaco-editor {
+    font-size: 11px;
+  }
+
+  .demo-editor {
+    height: 260px;
+  }
+
+  .demo-title {
+    font-size: 10px;
+  }
+}

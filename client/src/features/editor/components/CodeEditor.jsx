@@ -1,44 +1,64 @@
-import { useState } from "react";
-import Editor from "@monaco-editor/react";
 
-const initialCode = `#include <iostream>
+import { useState, useEffect } from "react";
+import Editor from "@monaco-editor/react";
+import "./CodeEditor.css";
+
+const initialCode = {
+  cpp: `#include <iostream>
 using namespace std;
 
 int main() {
     cout << "Hello CodeRoom";
     return 0;
-}`;
+}`,
+  javascript: `console.log("Hello, World!");`,
+  python: `print("Hello, World!")`,
+  java: `public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}`,
+};
 
-function CodeEditor() {
-  const [code, setCode] = useState(initialCode);
+function CodeEditor({ language, theme, fontSize }) {
+  const [code, setCode] = useState(initialCode[language] || "");
 
-  const handleReset = () => {
-    setCode(initialCode);
-  };
+  useEffect(() => {
+    setCode(initialCode[language] || "");
+  }, [language]);
+
+  useEffect(() => {
+    const resetCode = () => {
+      setCode(initialCode[language] || "");
+    };
+
+    window.addEventListener("coderoom-reset", resetCode);
+
+    return () => {
+      window.removeEventListener("coderoom-reset", resetCode);
+    };
+  }, [language]);
 
   return (
-    <div>
-      <h2>Code Editor</h2>
-
-      <button onClick={handleReset}>
-        Reset Code
-      </button>
-
-      <div style={{ height: "500px" }}>
-        <Editor
-          height="100%"
-          language="cpp"
-          theme="vs-dark"
-          value={code}
-          onChange={(value) => setCode(value || "")}
-          options={{
-            fontSize: 14,
-            minimap: { enabled: false },
-            automaticLayout: true,
-            lineNumbers: "on",
-          }}
-        />
-      </div>
+    <div className="code-editor">
+      <Editor
+        height="100%"
+        language={language}
+        theme={theme}
+        value={code}
+        onChange={(value) => setCode(value || "")}
+        options={{
+          fontSize,
+          minimap: { enabled: false },
+          automaticLayout: true,
+          lineNumbers: "on",
+          scrollBeyondLastLine: false,
+          padding: { top: 16 },
+          fontFamily: "JetBrains Mono, Consolas, monospace",
+          tabSize: 4,
+          wordWrap: "on",
+        }}
+      />
     </div>
   );
 }

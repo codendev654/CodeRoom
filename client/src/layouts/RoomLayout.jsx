@@ -5,9 +5,8 @@ function RoomLayout() {
   return (
     <div>
       <header>
-        <h2>CodeRoom Workspace</h2>
-      </header>
 
+      </header>
       <main>
         <Outlet />
       </main>

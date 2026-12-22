@@ -5,7 +5,6 @@ function AuthLayout() {
   return (
     <div>
       <h2>CodeRoom Authentication</h2>
-
       <Outlet />
     </div>
   );

@@ -3,6 +3,10 @@ import { createBrowserRouter } from "react-router-dom";
 
 import HomePage from "../features/home/pages/HomePage";
 import RoomPage from "../features/rooms/pages/RoomPage";
+import LoginPage from "../features/auth/pages/LoginPage";
+import RegisterPage from "../features/auth/pages/RegisterPage";
+import DashboardPage from "../features/dashboard/pages/DashboardPage";
+
 
 const router = createBrowserRouter([
   {
@@ -10,8 +14,20 @@ const router = createBrowserRouter([
     element: <HomePage />
   },
   {
+    path: "/register",
+    element: <RegisterPage />
+  },
+  {
+    path: "/login",
+    element: <LoginPage />
+  },
+  {
     path: "/room/:roomId",
     element: <RoomPage />
+  },
+  {
+    path: "/dashboard",
+    element: <DashboardPage />
   },
   {
     path: "*",

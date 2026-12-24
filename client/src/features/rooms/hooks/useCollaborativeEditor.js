@@ -40,62 +40,93 @@ export function useCollaborativeEditor({
 
     const model = editor.getModel();
     const editorNode = editor.getDomNode();
-    const pointerContainer = editorNode?.closest(".editor-container");
+
+    const pointerContainer =
+      editorNode?.closest(".editor-container") || editorNode;
 
     if (!model || !editorNode || !pointerContainer) return;
 
-    // Create Yjs document
+    // Create Yjs document.
     const ydoc = new Y.Doc();
 
-    // Connect WebSocket provider
+    // Keep editor read-only until initial synchronization.
+    editor.updateOptions({ readOnly: true });
+
+    // Connect WebSocket provider.
     const provider = new WebsocketProvider(
       "ws://localhost:4000",
       roomId,
       ydoc
     );
 
-    // Shared text
+    // Shared text.
     const yText = ydoc.getText(`code-${language}`);
 
-    // Publish local user
-    provider.awareness.setLocalStateField("user", localUser);
-
-    // Bind Monaco and Yjs
-    const binding = new MonacoBinding(
-      yText,
-      model,
-      new Set([editor]),
-      provider.awareness
+    // Publish local user.
+    provider.awareness.setLocalStateField(
+      "user",
+      localUser
     );
 
-    // Track code changes
+    // Monaco binding is created after synchronization.
+    let binding = null;
+
+    // Track code changes.
     const handleTextChange = () => {
       setCode(yText.toString());
     };
 
     yText.observe(handleTextChange);
 
-    // Connection status
+    // Connection status.
     const handleStatus = ({ status }) => {
       setConnectionStatus(status);
     };
 
     provider.on("status", handleStatus);
 
-    // Initial synchronization
+    // Initial synchronization.
     const handleSync = (synced) => {
       setIsSynced(synced);
 
-      if (synced && yText.length === 0) {
-        yText.insert(0, initialCode);
+      if (!synced) {
+        editor.updateOptions({ readOnly: true });
+        return;
+      }
+
+      // Insert starter code only if the shared document is empty.
+      if (yText.length === 0 && initialCode) {
+        ydoc.transact(() => {
+          if (yText.length === 0) {
+            yText.insert(0, initialCode);
+          }
+        });
+      }
+
+      // Create binding only once, after initial sync.
+      if (!binding) {
+        binding = new MonacoBinding(
+          yText,
+          model,
+          new Set([editor]),
+          provider.awareness
+        );
       }
 
       setCode(yText.toString());
+
+      editor.updateOptions({ readOnly: false });
+
+      console.log("Yjs synchronized:", {
+        roomId,
+        language,
+        length: yText.length
+      });
     };
 
     provider.on("sync", handleSync);
 
-    // Online users and remote pointers
+    // Online users and remote pointers.
     const handleAwarenessChange = () => {
       const states = Array.from(
         provider.awareness.getStates().entries()
@@ -129,10 +160,14 @@ export function useCollaborativeEditor({
       setRemotePointers(pointers);
     };
 
-    provider.awareness.on("change", handleAwarenessChange);
+    provider.awareness.on(
+      "change",
+      handleAwarenessChange
+    );
+
     handleAwarenessChange();
 
-    // Mouse pointer tracking
+    // Mouse pointer tracking.
     let pendingPointer = null;
     let animationFrame = null;
 
@@ -156,10 +191,13 @@ export function useCollaborativeEditor({
 
       animationFrame = requestAnimationFrame(() => {
         if (pendingPointer) {
-          provider.awareness.setLocalStateField("pointer", {
-            ...pendingPointer,
-            visible: true
-          });
+          provider.awareness.setLocalStateField(
+            "pointer",
+            {
+              ...pendingPointer,
+              visible: true
+            }
+          );
         }
 
         animationFrame = null;
@@ -174,9 +212,12 @@ export function useCollaborativeEditor({
 
       pendingPointer = null;
 
-      provider.awareness.setLocalStateField("pointer", {
-        visible: false
-      });
+      provider.awareness.setLocalStateField(
+        "pointer",
+        {
+          visible: false
+        }
+      );
     };
 
     pointerContainer.addEventListener(
@@ -189,7 +230,7 @@ export function useCollaborativeEditor({
       handlePointerLeave
     );
 
-    // Initial state
+    // Initial state.
     setConnectionStatus("connecting");
     setIsSynced(false);
 
@@ -218,9 +259,13 @@ export function useCollaborativeEditor({
 
       yText.unobserve(handleTextChange);
 
-      binding.destroy();
+      binding?.destroy();
+
       provider.destroy();
       ydoc.destroy();
+
+      // Restore editor state during cleanup.
+      editor.updateOptions({ readOnly: false });
 
       setOnlineUsers([]);
       setRemotePointers([]);
